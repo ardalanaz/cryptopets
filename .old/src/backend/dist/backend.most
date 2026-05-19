@@ -1,0 +1,70 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MarketplaceItem__822954580 =
+  {#HealthPotion; #LaserPointer; #PremiumKibble};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PetId__356438241 = Nat;
+type Pet__1055351455 =
+  {
+    var energy : Nat;
+    var happiness : Nat;
+    var hunger : Nat;
+    id : PetId__356438241;
+    var lastUpdated : Timestamp__301639476;
+    var level : Nat;
+    name : Text;
+    owner : UserId__158757552
+  };
+type TaxSplit__574977999 =
+  {
+    icpBurnAmount : Nat;
+    itemCostIcp : Nat;
+    itemCostPet : TokenAmount__41045767;
+    petBurnAmount : TokenAmount__41045767;
+    treasuryAmount : TokenAmount__41045767
+  };
+type Timestamp__301639476 = Int;
+type TokenAmount__41045767 = Nat;
+type TransactionLog__78263590 =
+  {
+    buyer : UserId__158757552;
+    id : Nat;
+    item : MarketplaceItem__822954580;
+    taxSplit : TaxSplit__574977999;
+    timestamp : Timestamp__301639476
+  };
+type UserId__158757552 = Principal;
+type UserWallet__292777464 =
+  {var icpBalance : Nat; var petBalance : TokenAmount__41045767};
+actor {
+  stable pets :
+    {
+      var root : Node__46230540<PetId__356438241, Pet__1055351455>;
+      var size : Nat__490723111
+    };
+  stable state :
+    {
+      var nextPetId : Nat;
+      var nextTxId : Nat;
+      var totalIcpBurned : Nat;
+      var totalPetBurned : Nat
+    };
+  stable txLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TransactionLog__78263590]];
+      var elementIndex : Nat__490723111
+    };
+  stable wallets :
+    {
+      var root : Node__46230540<UserId__158757552, UserWallet__292777464>;
+      var size : Nat__490723111
+    }
+};

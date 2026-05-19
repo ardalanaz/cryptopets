@@ -1,0 +1,71 @@
+type UserId = principal;
+type TransactionLog = 
+ record {
+   buyer: UserId;
+   id: nat;
+   item: MarketplaceItem;
+   taxSplit: TaxSplit;
+   timestamp: Timestamp;
+ };
+type TokenAmount = nat;
+type Timestamp = int;
+type TaxSplit = 
+ record {
+   icpBurnAmount: nat;
+   itemCostIcp: nat;
+   itemCostPet: TokenAmount;
+   petBurnAmount: TokenAmount;
+   treasuryAmount: TokenAmount;
+ };
+type PurchaseResult = 
+ variant {
+   Err: text;
+   Ok: record {
+         log: TransactionLog;
+         pet: PetView;
+       };
+ };
+type PetView = 
+ record {
+   energy: nat;
+   happiness: nat;
+   hunger: nat;
+   id: PetId;
+   lastUpdated: Timestamp;
+   level: nat;
+   name: text;
+   owner: UserId;
+ };
+type PetId = nat;
+type MarketplaceItem = 
+ variant {
+   HealthPotion;
+   LaserPointer;
+   PremiumKibble;
+ };
+type EcosystemStats = 
+ record {
+   totalIcpBurned: nat;
+   totalPetBurned: TokenAmount;
+   transactionCount: nat;
+ };
+type ActionResult = 
+ variant {
+   Err: text;
+   Ok: PetView;
+ };
+service : {
+  buyItem: (item: MarketplaceItem) -> (PurchaseResult);
+  createPet: (name: text) -> (PetView);
+  feedPet: () -> (ActionResult);
+  getEcosystemStats: () -> (EcosystemStats) query;
+  getMyPet: () -> (opt PetView);
+  getMyWallet: () -> (record {
+                        icpBalance: nat;
+                        petBalance: nat;
+                      });
+  getTransactionLogs: (limit: nat) -> (vec TransactionLog) query;
+  petSleep: () -> (ActionResult);
+  playWithPet: () -> (ActionResult);
+  tickSimulation: () -> ();
+}

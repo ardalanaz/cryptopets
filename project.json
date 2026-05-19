@@ -1,0 +1,22 @@
+{
+  "overview": "CryptoPets is a full-stack decentralized virtual pet game on the Internet Computer. Care for your digital pet, buy supplies from the marketplace, and watch the deflationary tokenomics engine burn tokens in real time.",
+  "features": [
+    "Virtual pet simulation with Happiness, Hunger, and Energy stats",
+    "Feed, Play, and Sleep pet actions",
+    "In-game $PET token and ICP marketplace with 3 purchasable items",
+    "5% deflationary tax split: 2% $PET burn + 3% ICP-to-Cycles conversion",
+    "Live Ecosystem Deflation Dashboard with transaction logs",
+    "Retro pixel-style pet avatar",
+    "Internet Identity login"
+  ],
+  "category": "game",
+  "tags": [
+    "game",
+    "virtual-pet",
+    "defi",
+    "tokenomics",
+    "internet-computer",
+    "pixel-art"
+  ],
+  "last_updated": "2026-05-19T22:37:39.658Z"
+}
